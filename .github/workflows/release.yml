@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 2.6
+          ruby-version: "3.4"
       - name: Configure RubyGems credentials (OIDC trusted publishing, only for tags)
         if: startsWith(github.ref, 'refs/tags')
         uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f  # v2.2.0
@@ -73,7 +73,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 2.6
+          ruby-version: "3.4"
       - name: Setup Git
         uses: elastic/oblt-actions/git/setup@v1
       - name: Install build system
