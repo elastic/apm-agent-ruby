@@ -22,6 +22,11 @@ mkdir -p "${APP_WORKDIR}"
 # Install system dependencies
 update.sh
 
+# Avoid exhausting process limits while Bundler installs gems on JRuby.
+if ruby -e 'exit defined?(JRUBY_VERSION) ? 0 : 1'; then
+  export BUNDLE_JOBS=1
+fi
+
 # Fix permission for user
 chown -R "${USER_ID}:${GROUP_ID}" "${APP_WORKDIR}"
 
