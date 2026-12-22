@@ -1,0 +1,6 @@
+source 'https://rubygems.org'
+
+gem 'elastic-apm', path: '../..'
+gem 'logger'
+gem 'puma', '= 8.2.0', require: false
+gem 'rack'
